@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PRESTIGIOUS FAMILY ASSOCIATION</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+<div class="opayHeader">
+<div class="opayUser"><div class="avatar">PFA</div><div><b id="greetName">PRESTIGIOUS FAMILY ASSOCIATION<br></b><small id="memberWelcome">Welcome Guest - Please Login</small></div></div>
+<div class="opayHeadIcons"><button type="button">🎧<small>HELP</small></button><button type="button">▦</button><button type="button" onclick="showNotifs()">🔔<i id="bellCount" class="bellCount">0</i></button><button type="button" class="logoutBtn" id="logoutBtnTop" onclick="logout()" style="display:none">🚪<small>LOGOUT</small></button></div>
+</div>
+<main>
+<section id="home" class="page active">
+<div class="opayCards">
+<div class="opayCard"><div class="rowBetween"><span>Available 👁️</span><button class="addBtn" type="button" onclick="go('memberLogin')">Add</button></div><h2 id="totalBalance">xxxxx</h2><p>xxxxx &gt;</p><p class="earned">Earned xxxxx</p></div>
+<div class="opayCard light"><div class="rowBetween"><span>📈 Wealth - Progress</span></div><canvas id="wealthGraph" width="150" height="70"></canvas><p style="font-size:11px;color:#64748B" id="wealthLabel">Login to see graph</p></div>
+</div>
+<div class="opayRow"><span>✅ Contribution Update <b id="interestLine">Login to see</b></span><span onclick="go('memberLogin')">Transactions &gt;</span></div>
+<div class="card pfaNavCard"><h3>PRESTIGIOUS FAMILY ASSOCIATION</h3><div class="catGrid">
+<button type="button" onclick="go('home')"><span>🏠</span>HOME</button>
+<button type="button" onclick="go('register')"><span>📝</span>NEW REGISTRATION</button>
+<button type="button" onclick="go('memberLogin')"><span>👤</span>MEMBERSHIP LOGIN</button>
+<button type="button" onclick="go('meeting')"><span>📹</span>ONLINE MEETING</button>
+<button type="button" onclick="go('electionLogin')"><span>🗳️</span>ELECTION</button>
+<button type="button" onclick="go('executives')"><span>👑</span>EXECUTIVES</button>
+<button type="button" onclick="go('constitution')"><span>📜</span>CONSTITUTION</button>
+<button type="button" onclick="go('adminLogin')"><span>⚙️</span>ADMINISTRATION</button>
+</div></div>
+</section>
+<section id="register" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button><div class="card"><h2>📝 NEW REGISTRATION</h2>
+<input id="regName" placeholder="NAME *"><input id="regAddress" placeholder="ADDRESS *"><input id="regEmail" placeholder="EMAIL *"><input id="regWork" placeholder="WORK ADDRESS (if any)">
+<select id="regTier"><option value="">CONTRIBUTION TIER *</option><option>Standard</option><option>Gold</option><option>Platinum</option></select>
+<input id="regPhone" placeholder="PHONE NUMBER *"><input id="regDate" type="date"><input id="regWhats" placeholder="WHATSAPP NUMBER *">
+<button class="btnGold full" type="button" onclick="submitReg()">✅ SUBMIT FORM</button><p style="margin-top:10px;font-size:13px;color:#64748B">Pay ₦2,000 for registration. Thank you for becoming a member.</p></div></section>
+<section id="memberLogin" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button>
+<div class="card" id="memStep1"><h2>👤 MEMBERSHIP LOGIN</h2><input id="memName" placeholder="NAME *"><input id="memNo" placeholder="MEMBERSHIP NUMBER (PFA0000) *"><input id="memPass" type="password" placeholder="PASSWORD - Default admin123"><button class="btnGold full" type="button" onclick="memberLogin()">➡️ ENTER</button><p style="font-size:12px;color:#64748B;margin-top:8px">Motto: Together We Grow, Together We Help.</p></div>
+<div id="memberDash"></div></section>
+<section id="meeting" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button><div class="card"><h2>📹 ONLINE MEETING</h2><a href="https://meet.google.com/tqg-vpwg-gxc" target="_blank"><button class="btnGold full" type="button">📹 JOIN ONLINE MEETING</button></a></div></section>
+<section id="electionLogin" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button>
+<div class="card" id="eleStep1"><h2>🗳️ ELECTION - LOGIN</h2><input id="eleName" placeholder="NAME *"><input id="eleNo" placeholder="MEMBERSHIP NUMBER (PFA0000) *"><input id="elePass" type="password" placeholder="PASSWORD - Default admin123"><button class="btnGold full" type="button" onclick="electionLogin()">➡️ ENTER</button></div>
+<div id="electionDash"></div></section>
+<section id="executives" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button><div class="card"><h2>👑 EXECUTIVES</h2><div class="grid3">
+<button class="btnGold" type="button" onclick="openExec('CHAIRMAN')">👑 CHAIRMAN</button><button class="btnDark" type="button" onclick="openExec('VICE CHAIRMAN')">👑 VICE CHAIRMAN</button><button class="btnGold" type="button" onclick="openExec('TREASURER')">💰 TREASURER</button><button class="btnDark" type="button" onclick="openExec('FINANCIAL SECRETARY')">📊 FINANCIAL SECRETARY</button><button class="btnGold" type="button" onclick="openExec('AUDITOR')">🔍 AUDITOR</button>
+</div></div><div id="execLoginBox"></div><div id="execDash"></div></section>
+<!-- CONSTITUTION - VIEW ONLY, NO UPLOAD HERE AGAIN -->
+<section id="constitution" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button>
+<div class="card"><h2>📜 CONSTITUTION</h2>
+<div id="constitutionDocBox"><p>Loading constitution document...</p></div>
+<div style="line-height:1.8;margin-top:12px">
+<p><b>Article 1:</b> PRESTIGIOUS FAMILY ASSOCIATION (PFA).</p>
+<p><b>Article 2:</b> Unity, financial support, welfare, progress.</p>
+<p><b>Article 3:</b> Register, pay ₦2,000, contribute monthly.</p>
+<p><b>Article 4:</b> Standard ₦5,000, Gold ₦10,000, Platinum ₦20,000. Upgrade anytime, cannot downgrade until after 6 months.</p>
+<p><b>Article 5:</b> Loans: Business Support / Emergency Loan. Guarantor required. Committee 2 → Committee 1 → Chairman.</p>
+<p><b>Article 6:</b> Executives: Chairman, Vice Chairman, Treasurer, Financial Secretary, Auditor.</p>
+<p><b>Article 7:</b> One vote per office. Results cannot be edited.</p>
+<p><b>Article 8:</b> Financial Secretary keeps records. Auditor audits.</p>
+</div>
+<button class="btnGold" type="button" onclick="window.print()">🖨️ PRINT</button> <button class="btnDark" type="button" onclick="downloadConstitution()">📥 DOWNLOAD AS PDF</button>
+</div></section>
+<section id="adminLogin" class="page"><button class="btnLight" type="button" onclick="go('home')">⬅️ BACK</button>
+<div class="card" id="admStep1"><h2>⚙️ ADMINISTRATION - LOGIN</h2><input id="admName" placeholder="NAME *"><input id="admNo" placeholder="MEMBERSHIP NUMBER (PFA0000) *"><input id="admPass" type="password" placeholder="PASSWORD - Default admin123"><button class="btnGold full" type="button" onclick="adminLogin()">➡️ ENTER</button></div>
+<div id="adminDash"></div></section>
+<section id="dynamic" class="page"><div id="dynamicBox"></div><button class="btnLight" type="button" onclick="goBack()">⬅️ BACK</button></section>
+</main>
+<div class="bottomNav">
+<button type="button" class="on" onclick="go('home')"><span>🏠</span>Home</button>
+<button type="button" onclick="goWealth()"><span>📈</span>Wealth</button>
+<button type="button" onclick="go('memberLogin')"><span>👤</span>Me</button>
+</div>
+</div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
