@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PRESTIGIOUS FAMILY ASSOCIATION</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="logoBox"><img src="prest.png" class="logo" alt="PFA"><div><b>PRESTIGIOUS FAMILY ASSOCIATION </b><small>Together we grow, together we prosper, we help.</small></div></div>
+<button class="bell" type="button" onclick="openBell()">🔔<i id="bellCount">0</i></button>
+</header>
+<main id="main"></main>
+<nav class="bottomNav">
+<button type="button" onclick="goHome()">🏠<span>HOME</span></button>
+<button type="button" onclick="showPage('register')">📝<span>REGISTER</span></button>
+<button type="button" onclick="showPage('memberLogin')">👤<span>LOGIN</span></button>
+<button type="button" onclick="showPage('meeting')">📹<span>MEETING</span></button>
+<button type="button" onclick="showPage('electionLogin')">🗳️<span>ELECTION</span></button>
+</nav>
+</div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
